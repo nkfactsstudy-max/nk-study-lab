@@ -2,6 +2,8 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://codeshieldnk.blogspot.com https://*.blogspot.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://nk-study-lab.nkfactsstudy.workers.dev https://codeshieldnk.blogspot.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Programming — Nk Study Lab</title>
 <script>
@@ -252,6 +254,7 @@
   </div>
 </div>
 
+<script src="safe.js"></script>
 <script>
 (function(){
   var BLOG_URL = "https://codeshieldnk.blogspot.com";
@@ -297,7 +300,7 @@
     }
     var html = '';
     json.feed.entry.forEach(function(entry){
-      var title = entry.title.$t;
+      var title = NKSafe.esc(entry.title.$t);
       var link = '#';
       for(var i=0;i<entry.link.length;i++){
         if(entry.link[i].rel === 'alternate'){ link = entry.link[i].href; break; }
@@ -305,10 +308,10 @@
       var date = new Date(entry.published.$t).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
       var img = getPostImage(entry);
       var imgHtml = img
-        ? '<img class="post-card-img" src="'+img+'" alt="'+title.replace(/"/g,'&quot;')+'" loading="lazy">'
+        ? '<img class="post-card-img" src="'+NKSafe.attr(img)+'" alt="'+title.replace(/"/g,'&quot;')+'" loading="lazy">'
         : '<div class="post-card-img"></div>';
 
-      html += '<a class="post-card" href="'+link+'" target="_blank" rel="noopener">'
+      html += '<a class="post-card" href="'+NKSafe.attr(link)+'" target="_blank" rel="noopener">'
             +   imgHtml
             +   '<div class="post-card-body">'
             +     '<div class="post-card-title">'+title+'</div>'

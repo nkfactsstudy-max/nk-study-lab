@@ -2,6 +2,8 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://codeshieldnk.blogspot.com https://*.blogspot.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://nk-study-lab.nkfactsstudy.workers.dev https://codeshieldnk.blogspot.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Coding क्या है? — NK Study Lab</title>
 <meta name="description" content="Coding क्या है, कैसे शुरू करें और क्यों सीखें? आसान हिंदी में समझो, NK Study Lab पर।">
@@ -175,6 +177,7 @@
   <div class="loading-text">पोस्ट लोड हो रही है...</div>
 </div>
 
+<script src="safe.js"></script>
 <script>
 (function(){
   var BLOG_URL = "https://codeshieldnk.blogspot.com";
@@ -216,16 +219,16 @@
       return;
     }
 
-    var title = entry.title.$t;
+    var title = NKSafe.esc(entry.title.$t);
     var link = altLink(entry) || FALLBACK_URL;
     var date = new Date(entry.published.$t).toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric'});
-    var content = entry.content ? entry.content.$t : (entry.summary ? entry.summary.$t : '');
+    var content = NKSafe.sanitize(entry.content ? entry.content.$t : (entry.summary ? entry.summary.$t : ''));
 
     container.innerHTML =
       '<h2 class="post-article-title">'+title+'</h2>'
       + '<div class="post-article-date">📅 '+date+'</div>'
       + '<div class="post-article-body">'+content+'</div>'
-      + '<div class="source-note">यह पोस्ट हमारी <a href="'+link+'" target="_blank" rel="noopener">Blogger वेबसाइट</a> से ली गई है।</div>';
+      + '<div class="source-note">यह पोस्ट हमारी <a href="'+NKSafe.attr(link)+'" target="_blank" rel="noopener">Blogger वेबसाइट</a> से ली गई है।</div>';
 
     // Point links to our own posts at our own pages
     var anchors = container.querySelectorAll('.post-article-body a[href]');

@@ -31,32 +31,18 @@ function cors(origin) {
     "Access-Control-Allow-Origin": ok ? origin : ALLOWED_ORIGINS[0],
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
-    "Vary": "Origin"
+    "Vary": "Origin",
+    "X-Content-Type-Options": "nosniff"
   };
 }
 function json(obj, status, origin) {
-  return new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", ...cors(origin) } });
+  return new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors(origin) } });
 }
 
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
-    // TEMPORARY diagnostic: open  <worker-url>/?diag=1  in a browser (remove after setup works)
-    if (request.method === "GET" && new URL(request.url).searchParams.get("diag") === "1") {
-      const out = { model: MODEL, hasKey: !!env.GEMINI_API_KEY };
-      try {
-        const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY || "" },
-          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Say hi in one word" }] }] })
-        });
-        out.status = r.status;
-        const t = await r.text();
-        out.body = t.slice(0, 400).replace(/AIza[0-9A-Za-z_\-]+/g, "[key]");
-      } catch (e) { out.fetchError = String(e).slice(0, 200); }
-      return new Response(JSON.stringify(out, null, 1), { headers: { "Content-Type": "application/json" } });
-    }
     if (request.method !== "POST") return json({ error: "POST only" }, 405, origin);
     if (!ALLOWED_ORIGINS.includes(origin)) return json({ error: "not allowed" }, 403, origin);
 
@@ -67,6 +53,9 @@ export default {
     recent.push(now); hits.set(ip, recent);
     if (hits.size > 5000) hits.clear();
 
+    const len = parseInt(request.headers.get("Content-Length") || "0", 10);
+    if (len > 8000) return json({ error: "too big", reply: "सवाल बहुत लंबा है। थोड़ा छोटा करके पूछो।" }, 413, origin);
+    if (!(request.headers.get("Content-Type") || "").includes("application/json")) return json({ error: "bad type" }, 415, origin);
     let body;
     try { body = await request.json(); } catch (e) { return json({ error: "bad json" }, 400, origin); }
     const msgs = Array.isArray(body.messages) ? body.messages.slice(-MAX_MESSAGES) : [];
