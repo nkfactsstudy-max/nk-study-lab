@@ -293,3 +293,63 @@
   window.addEventListener('load', sync);
   setTimeout(sync, 400); setTimeout(sync, 1500);
 })();
+
+/* NK Study Lab — "Install App" button (drawer + any [data-nk-install]) */
+(function () {
+  if (window.__nkInstall) return; window.__nkInstall = true;
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  if (standalone) { document.querySelectorAll('[data-nk-install]').forEach(function (b) { b.hidden = true; }); return; }
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    document.querySelectorAll('[data-nk-install]').forEach(function (b) { b.hidden = true; });
+  });
+
+  var st = document.createElement('style');
+  st.textContent =
+    '.nk-i-green{--g:linear-gradient(135deg,#22C55E,#15803D);--edge:#0B4A25;}' +
+    '.nk-box{position:fixed;inset:0;z-index:3000;background:rgba(2,6,23,.7);display:flex;align-items:center;justify-content:center;padding:18px;}' +
+    '.nk-box>div{max-width:340px;width:100%;background:#0F1B3D;color:#E6EEFF;border:1px solid rgba(120,160,255,.35);border-radius:18px;padding:20px;font-family:inherit;box-shadow:0 20px 50px rgba(0,0,0,.5);}' +
+    '.nk-box h4{margin:0 0 10px;font-size:17px;color:#fff;}.nk-box ol{margin:0 0 14px 18px;padding:0;font-size:14px;line-height:1.7;}' +
+    '.nk-box button{all:unset;cursor:pointer;display:block;text-align:center;width:100%;box-sizing:border-box;padding:11px;border-radius:12px;background:#2563EB;color:#fff;font-weight:700;}';
+  document.head.appendChild(st);
+
+  function howTo() {
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var steps = ios
+      ? '<li>Safari में नीचे <b>Share</b> (⬆️) बटन दबाओ</li><li><b>Add to Home Screen</b> चुनो</li><li><b>Add</b> दबाओ</li>'
+      : '<li>Chrome में ऊपर <b>⋮</b> (तीन बिंदु) दबाओ</li><li><b>Install app</b> या <b>Add to Home screen</b> चुनो</li><li><b>Install</b> दबाओ</li>';
+    var box = document.createElement('div');
+    box.className = 'nk-box';
+    box.innerHTML = '<div role="dialog" aria-modal="true"><h4>📲 NK Study Lab App Install करो</h4><ol>' + steps + '</ol><button type="button">ठीक है</button></div>';
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.tagName === 'BUTTON') box.remove(); });
+    document.body.appendChild(box);
+  }
+  function doInstall() {
+    if (deferred) {
+      var d = deferred; deferred = null;
+      d.prompt();
+      if (d.userChoice) d.userChoice.catch(function () {});
+    } else howTo();
+  }
+
+  var dark = document.querySelector('.nk-drawer .nk-dark');
+  if (dark) {
+    var a = document.createElement('a');
+    a.href = '#'; a.className = 'nk-item nk-i-green'; a.setAttribute('data-nk-install', '');
+    a.innerHTML = '<span class="ic">📲</span><span class="tx">App Install करो</span>';
+    var n = document.createElement('a');
+    n.href = 'https://youtube.com/@codeshieldnk?sub_confirmation=1'; n.target = '_blank'; n.rel = 'noopener';
+    n.className = 'nk-item nk-i-amber';
+    n.innerHTML = '<span class="ic">🔔</span><span class="tx">नए अपडेट पाओ</span>';
+    var wrap = document.createElement('div'); wrap.className = 'nk-list';
+    wrap.appendChild(a); wrap.appendChild(n);
+    dark.parentNode.insertBefore(wrap, dark);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-nk-install]');
+    if (!b) return;
+    e.preventDefault(); doInstall();
+  });
+})();
