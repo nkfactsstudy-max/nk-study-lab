@@ -64,6 +64,7 @@ export default {
       .map(m => ({ role: m.role, parts: [{ text: m.text.slice(0, MAX_CHARS) }] }));
     if (!contents.length || contents[contents.length - 1].role !== "user") return json({ error: "no question" }, 400, origin);
 
+    if (!env.GEMINI_API_KEY) return json({ error: "nokey", reply: "अभी जवाब नहीं मिल पाया। थोड़ी देर बाद फिर कोशिश करो।" }, 500, origin);
     try {
       const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent", {
         method: "POST",
@@ -75,7 +76,11 @@ export default {
         })
       });
       if (r.status === 429) return json({ error: "limit", reply: "आज का मुफ़्त कोटा अभी पूरा हो गया है। थोड़ी देर बाद या कल फिर कोशिश करो।" }, 429, origin);
-      if (!r.ok) return json({ error: "upstream", reply: "अभी जवाब नहीं मिल पाया। थोड़ी देर बाद फिर कोशिश करो।" }, 502, origin);
+      if (!r.ok) {
+        let st = ""; try { const ej = await r.json(); st = String((ej.error && ej.error.status) || "").slice(0, 40); } catch (e) {}
+        return json({ error: "upstream", code: r.status + (st ? " " + st : ""), reply: "अभी जवाब नहीं मिल पाया। थोड़ी देर बाद फिर कोशिश करो।" }, 502, origin);
+      }
+      if (false) return json({ error: "upstream", reply: "अभी जवाब नहीं मिल पाया। थोड़ी देर बाद फिर कोशिश करो।" }, 502, origin);
       const data = await r.json();
       const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
       const text = parts.map(p => p.text || "").join("").trim();

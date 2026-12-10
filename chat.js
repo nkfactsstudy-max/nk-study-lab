@@ -72,9 +72,10 @@
     input.value = ''; addMsg(q, 'u'); history.push({role:'user', text:q}); bump();
     send.disabled = true; var wait = addMsg('सोच रहा हूँ...', 'a');
     fetch(AI_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({messages: history.slice(-8)})})
-      .then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(r){ var st = r.status; return r.json().catch(function(){ return {}; }).then(function(j){ j._st = st; return j; }); })
       .then(function(j){
         var rep = j.reply || 'अभी जवाब नहीं मिल पाया। थोड़ी देर बाद फिर कोशिश करो।';
+        if(!j.reply || j.error){ rep += ' (कोड: ' + String(j.error || 'x').slice(0,20) + ' ' + String(j.code || j._st || '').slice(0,40) + ')'; }
         msgs.removeChild(wait); addMsg(rep, 'a');
         if(j.reply && !j.error) history.push({role:'model', text:rep}); else history.pop();
       })
