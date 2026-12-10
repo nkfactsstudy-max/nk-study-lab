@@ -300,6 +300,9 @@
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   if (standalone) { document.querySelectorAll('[data-nk-install]').forEach(function (b) { b.hidden = true; }); return; }
   var deferred = null;
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
   window.addEventListener('appinstalled', function () {
     deferred = null;
@@ -319,7 +322,7 @@
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     var steps = ios
       ? '<li>Safari में नीचे <b>Share</b> (⬆️) बटन दबाओ</li><li><b>Add to Home Screen</b> चुनो</li><li><b>Add</b> दबाओ</li>'
-      : '<li>Chrome में ऊपर <b>⋮</b> (तीन बिंदु) दबाओ</li><li><b>Install app</b> या <b>Add to Home screen</b> चुनो</li><li><b>Install</b> दबाओ</li>';
+      : '<li>Chrome में ऊपर <b>⋮</b> (तीन बिंदु) दबाओ</li><li><b>Install app</b> या <b>Add to Home screen</b> चुनो</li><li><b>Install</b> दबाओ</li><li style="opacity:.8;list-style:none;margin-left:-18px;margin-top:6px">💡 अगर app पहले से install है तो उसे phone की home screen से खोलो।</li>';
     var box = document.createElement('div');
     box.className = 'nk-box';
     box.innerHTML = '<div role="dialog" aria-modal="true"><h4>📲 NK Study Lab App Install करो</h4><ol>' + steps + '</ol><button type="button">ठीक है</button></div>';
