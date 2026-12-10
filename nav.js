@@ -347,6 +347,28 @@
     wrap.appendChild(a); wrap.appendChild(n);
     dark.parentNode.insertBefore(wrap, dark);
   }
+  // Floating install pill: stays on screen while scrolling (bottom-left)
+  var closed = false;
+  try { closed = sessionStorage.getItem('nkInstallX') === '1'; } catch (x) {}
+  if (!closed) {
+    var fs = document.createElement('style');
+    fs.textContent =
+      '.nk-fi{position:fixed;left:12px;bottom:14px;z-index:1400;display:flex;align-items:center;border-radius:999px;background:linear-gradient(135deg,#22C55E,#15803D);box-shadow:0 4px 0 #0B4A25,0 8px 20px rgba(0,0,0,.35);animation:nkfi .5s ease both;}' +
+      '@keyframes nkfi{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}' +
+      '.nk-fi a{color:#fff;text-decoration:none;font:700 13.5px/1 inherit;font-family:inherit;padding:11px 8px 11px 15px;display:block;}' +
+      '.nk-fi button{all:unset;cursor:pointer;color:#fff;opacity:.85;padding:9px 12px 9px 4px;font-size:13px;}' +
+      '@media print{.nk-fi{display:none!important}}@media (prefers-reduced-motion:reduce){.nk-fi{animation:none}}';
+    document.head.appendChild(fs);
+    var f = document.createElement('div');
+    f.className = 'nk-fi';
+    f.innerHTML = '<a href="#" data-nk-install>📲 App Install करो</a><button type="button" aria-label="बंद करो">✕</button>';
+    f.lastChild.addEventListener('click', function () {
+      f.remove();
+      try { sessionStorage.setItem('nkInstallX', '1'); } catch (x) {}
+    });
+    document.body.appendChild(f);
+    window.addEventListener('appinstalled', function () { f.remove(); });
+  }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-nk-install]');
     if (!b) return;
