@@ -113,6 +113,10 @@
       background: var(--surface); padding: 0.6rem 0.8rem; border-radius: 8px;
       border: 1px solid var(--border);
     }
+    .jump-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;}
+    .jump-bar a{padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--surface,#F7F8FA);border:1px solid var(--border,#E5E8EE);color:var(--text,#1A1F2B);text-decoration:none;}
+    .jump-bar a:hover{border-color:var(--math-color,#EA580C);color:var(--math-color,#EA580C);}
+    .content-box{scroll-margin-top:84px;}
     .hl-math { font-weight: 700; color: var(--math-color); }
 
   
@@ -154,7 +158,11 @@
     </div>
 
     <!-- Section 1: Algebra (बीजगणित) -->
-    <div class="content-box">
+    <div class="jump-bar" aria-label="विषय सूची">
+      <a href="#algebra">बीजगणित</a><a href="#mens2d">2D क्षेत्रमिति</a><a href="#mens3d">3D क्षेत्रमिति</a><a href="#arith">अंकगणित</a><a href="#trig">त्रिकोणमिति</a><a href="#geometry">ज्यामिति</a><a href="#coord">निर्देशांक</a><a href="#stats">सांख्यिकी</a><a href="#pnc">क्रमचय-प्रायिकता</a><a href="#sets">समुच्चय</a><a href="#quick">शॉर्टकट</a>
+    </div>
+
+    <div class="content-box" id="algebra">
       <div class="category-title">1. बीजगणित के सूत्र (Algebra Formulas)</div>
 
       <div class="formula-card">
@@ -176,10 +184,98 @@
           <div class="formula-item">a³ - b³ = <span class="hl-math">(a - b)(a² + ab + b²)</span></div>
         </div>
       </div>
+      <div class="formula-card">
+        <span class="formula-badge">घातांक के नियम (Laws of Exponents)</span>
+        <div class="formula-list">
+          <div class="formula-item">aᵐ × aⁿ = <span class="hl-math">aᵐ⁺ⁿ</span></div>
+          <div class="formula-item">aᵐ ÷ aⁿ = <span class="hl-math">aᵐ⁻ⁿ</span></div>
+          <div class="formula-item">(aᵐ)ⁿ = <span class="hl-math">aᵐⁿ</span></div>
+          <div class="formula-item">(ab)ⁿ = <span class="hl-math">aⁿ × bⁿ</span></div>
+          <div class="formula-item">(a/b)ⁿ = <span class="hl-math">aⁿ / bⁿ</span></div>
+          <div class="formula-item">a⁰ = <span class="hl-math">1</span></div>
+          <div class="formula-item">a⁻ⁿ = <span class="hl-math">1 / aⁿ</span></div>
+          <div class="formula-item">a^(1/n) = <span class="hl-math">ⁿ√a</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">अन्य महत्वपूर्ण सर्वसमिकाएँ (Identities)</span>
+        <div class="formula-list">
+          <div class="formula-item">(x + a)(x + b) = <span class="hl-math">x² + (a + b)x + ab</span></div>
+          <div class="formula-item">a² + b² = <span class="hl-math">(a + b)² - 2ab</span></div>
+          <div class="formula-item">a² + b² = <span class="hl-math">(a - b)² + 2ab</span></div>
+          <div class="formula-item">(a + b)² + (a - b)² = <span class="hl-math">2(a² + b²)</span></div>
+          <div class="formula-item">(a + b)² - (a - b)² = <span class="hl-math">4ab</span></div>
+          <div class="formula-item">a³ + b³ = <span class="hl-math">(a + b)³ - 3ab(a + b)</span></div>
+          <div class="formula-item">a³ - b³ = <span class="hl-math">(a - b)³ + 3ab(a - b)</span></div>
+          <div class="formula-item">a³ + b³ + c³ - 3abc = <span class="hl-math">(a + b + c)(a² + b² + c² - ab - bc - ca)</span></div>
+          <div class="formula-item"><span class="hl-math">यदि a + b + c = 0 तो a³ + b³ + c³ = 3abc</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">द्विघात समीकरण (Quadratic Equation)</span>
+        <div class="formula-list">
+          <div class="formula-item"><span class="hl-math">ax² + bx + c = 0  (a ≠ 0)</span></div>
+          <div class="formula-item">मूल (x) = <span class="hl-math">(-b ± √(b² - 4ac)) / 2a</span></div>
+          <div class="formula-item">विविक्तकर (D) = <span class="hl-math">b² - 4ac</span></div>
+          <div class="formula-item">मूलों का योग (α + β) = <span class="hl-math">-b / a</span></div>
+          <div class="formula-item">मूलों का गुणनफल (αβ) = <span class="hl-math">c / a</span></div>
+          <div class="formula-item"><span class="hl-math">D &gt; 0 → दो अलग वास्तविक मूल, D = 0 → दो बराबर मूल, D &lt; 0 → काल्पनिक मूल</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">समान्तर श्रेढ़ी (A.P.)</span>
+        <div class="formula-list">
+          <div class="formula-item">n वाँ पद (aₙ) = <span class="hl-math">a + (n - 1)d</span></div>
+          <div class="formula-item">n पदों का योग (Sₙ) = <span class="hl-math">(n / 2) × [2a + (n - 1)d]</span></div>
+          <div class="formula-item">Sₙ (प्रथम और अंतिम पद से) = <span class="hl-math">(n / 2) × (a + l)</span></div>
+          <div class="formula-item">सार्व अंतर (d) = <span class="hl-math">a₂ - a₁</span></div>
+          <div class="formula-item">मध्य पद (a, b, c A.P. में) = <span class="hl-math">2b = a + c</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">गुणोत्तर श्रेढ़ी (G.P.)</span>
+        <div class="formula-list">
+          <div class="formula-item">n वाँ पद (aₙ) = <span class="hl-math">a × rⁿ⁻¹</span></div>
+          <div class="formula-item">Sₙ  (r &gt; 1) = <span class="hl-math">a(rⁿ - 1) / (r - 1)</span></div>
+          <div class="formula-item">Sₙ  (r &lt; 1) = <span class="hl-math">a(1 - rⁿ) / (1 - r)</span></div>
+          <div class="formula-item">अनंत G.P. का योग (|r| &lt; 1) = <span class="hl-math">a / (1 - r)</span></div>
+          <div class="formula-item">सार्व अनुपात (r) = <span class="hl-math">a₂ / a₁</span></div>
+          <div class="formula-item">मध्य पद (a, b, c G.P. में) = <span class="hl-math">b² = ac</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">प्राकृत संख्याओं के योग (Sum Formulas)</span>
+        <div class="formula-list">
+          <div class="formula-item">1 + 2 + 3 + … + n = <span class="hl-math">n(n + 1) / 2</span></div>
+          <div class="formula-item">1² + 2² + … + n² = <span class="hl-math">n(n + 1)(2n + 1) / 6</span></div>
+          <div class="formula-item">1³ + 2³ + … + n³ = <span class="hl-math">[n(n + 1) / 2]²</span></div>
+          <div class="formula-item">प्रथम n सम संख्याओं का योग = <span class="hl-math">n(n + 1)</span></div>
+          <div class="formula-item">प्रथम n विषम संख्याओं का योग = <span class="hl-math">n²</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">लघुगणक (Logarithm)</span>
+        <div class="formula-list">
+          <div class="formula-item">log (a × b) = <span class="hl-math">log a + log b</span></div>
+          <div class="formula-item">log (a / b) = <span class="hl-math">log a - log b</span></div>
+          <div class="formula-item">log aⁿ = <span class="hl-math">n × log a</span></div>
+          <div class="formula-item">logₐ b = <span class="hl-math">log b / log a</span></div>
+          <div class="formula-item">logₐ a = <span class="hl-math">1</span></div>
+          <div class="formula-item">log 1 = <span class="hl-math">0</span></div>
+          <div class="formula-item"><span class="hl-math">यदि aˣ = N तो x = logₐ N</span></div>
+        </div>
+      </div>
+
     </div>
 
     <!-- Section 2: Mensuration 2D (क्षेत्रमिति 2D) -->
-    <div class="content-box">
+    <div class="content-box" id="mens2d">
       <div class="category-title">2. 2D क्षेत्रमिति (2D Mensuration Formulas)</div>
 
       <div class="formula-card">
@@ -201,10 +297,50 @@
           <div class="formula-item">समबाहु त्रिभुज का क्षेत्रफल = <span class="hl-math">(√3 / 4) × (भुजा)²</span></div>
         </div>
       </div>
+      <div class="formula-card">
+        <span class="formula-badge">समचतुर्भुज, समलंब एवं समांतर चतुर्भुज</span>
+        <div class="formula-list">
+          <div class="formula-item">समांतर चतुर्भुज का क्षेत्रफल = <span class="hl-math">आधार × ऊँचाई</span></div>
+          <div class="formula-item">समांतर चतुर्भुज का परिमाप = <span class="hl-math">2 × (a + b)</span></div>
+          <div class="formula-item">समचतुर्भुज का क्षेत्रफल = <span class="hl-math">½ × d₁ × d₂  (विकर्णों का गुणनफल का आधा)</span></div>
+          <div class="formula-item">समचतुर्भुज का परिमाप = <span class="hl-math">4 × भुजा</span></div>
+          <div class="formula-item">समलंब का क्षेत्रफल = <span class="hl-math">½ × (समांतर भुजाओं का योग) × ऊँचाई</span></div>
+          <div class="formula-item">पतंग (Kite) का क्षेत्रफल = <span class="hl-math">½ × d₁ × d₂</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">विकर्ण एवं त्रिभुज की अन्य माप</span>
+        <div class="formula-list">
+          <div class="formula-item">आयत का विकर्ण = <span class="hl-math">√(l² + b²)</span></div>
+          <div class="formula-item">वर्ग का विकर्ण = <span class="hl-math">a√2</span></div>
+          <div class="formula-item">त्रिभुज का परिमाप = <span class="hl-math">a + b + c</span></div>
+          <div class="formula-item">हीरोन का सूत्र (क्षेत्रफल) = <span class="hl-math">√[s(s - a)(s - b)(s - c)],  जहाँ s = (a + b + c) / 2</span></div>
+          <div class="formula-item">समबाहु त्रिभुज की ऊँचाई = <span class="hl-math">(√3 / 2) × a</span></div>
+          <div class="formula-item">समबाहु त्रिभुज का परिमाप = <span class="hl-math">3a</span></div>
+          <div class="formula-item">समद्विबाहु त्रिभुज का क्षेत्रफल = <span class="hl-math">(b / 4) × √(4a² - b²)  [a = बराबर भुजा, b = आधार]</span></div>
+          <div class="formula-item">समकोण त्रिभुज का क्षेत्रफल = <span class="hl-math">½ × लंब × आधार</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">वृत्त के अन्य सूत्र (More Circle Formulas)</span>
+        <div class="formula-list">
+          <div class="formula-item">व्यास (d) = <span class="hl-math">2r</span></div>
+          <div class="formula-item">अर्धवृत्त का क्षेत्रफल = <span class="hl-math">½ πr²</span></div>
+          <div class="formula-item">अर्धवृत्त का परिमाप = <span class="hl-math">πr + 2r</span></div>
+          <div class="formula-item">त्रिज्यखंड का क्षेत्रफल = <span class="hl-math">(θ / 360) × πr²</span></div>
+          <div class="formula-item">चाप की लंबाई = <span class="hl-math">(θ / 360) × 2πr</span></div>
+          <div class="formula-item">वलय (Ring) का क्षेत्रफल = <span class="hl-math">π(R² - r²)</span></div>
+          <div class="formula-item">नियमित षट्भुज का क्षेत्रफल = <span class="hl-math">(3√3 / 2) × a²</span></div>
+          <div class="formula-item">π का मान = <span class="hl-math">22/7 या 3.14 (लगभग)</span></div>
+        </div>
+      </div>
+
     </div>
 
     <!-- Section 3: Mensuration 3D (क्षेत्रमिति 3D) -->
-    <div class="content-box">
+    <div class="content-box" id="mens3d">
       <div class="category-title">3. 3D क्षेत्रमिति (3D Mensuration Formulas)</div>
 
       <div class="formula-card">
@@ -225,10 +361,55 @@
           <div class="formula-item">गोले का पृष्ठ क्षेत्रफल = <span class="hl-math">4πr²</span></div>
         </div>
       </div>
+      <div class="formula-card">
+        <span class="formula-badge">घन एवं घनाभ के अन्य सूत्र</span>
+        <div class="formula-list">
+          <div class="formula-item">घनाभ का कुल पृष्ठ क्षेत्रफल = <span class="hl-math">2(lb + bh + hl)</span></div>
+          <div class="formula-item">घनाभ का पार्श्व पृष्ठ क्षेत्रफल = <span class="hl-math">2h(l + b)</span></div>
+          <div class="formula-item">घनाभ का विकर्ण = <span class="hl-math">√(l² + b² + h²)</span></div>
+          <div class="formula-item">घन का कुल पृष्ठ क्षेत्रफल = <span class="hl-math">6a²</span></div>
+          <div class="formula-item">घन का पार्श्व पृष्ठ क्षेत्रफल = <span class="hl-math">4a²</span></div>
+          <div class="formula-item">घन का विकर्ण = <span class="hl-math">a√3</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">बेलन एवं शंकु के अन्य सूत्र</span>
+        <div class="formula-list">
+          <div class="formula-item">बेलन का कुल पृष्ठ क्षेत्रफल = <span class="hl-math">2πr(r + h)</span></div>
+          <div class="formula-item">खोखले बेलन का आयतन = <span class="hl-math">πh(R² - r²)</span></div>
+          <div class="formula-item">शंकु की तिरछी ऊँचाई (l) = <span class="hl-math">√(r² + h²)</span></div>
+          <div class="formula-item">शंकु का वक्र पृष्ठ क्षेत्रफल = <span class="hl-math">πrl</span></div>
+          <div class="formula-item">शंकु का कुल पृष्ठ क्षेत्रफल = <span class="hl-math">πr(r + l)</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">अर्धगोला एवं शंकु छिन्नक (Hemisphere &amp; Frustum)</span>
+        <div class="formula-list">
+          <div class="formula-item">अर्धगोले का आयतन = <span class="hl-math">⅔ πr³</span></div>
+          <div class="formula-item">अर्धगोले का वक्र पृष्ठ क्षेत्रफल = <span class="hl-math">2πr²</span></div>
+          <div class="formula-item">अर्धगोले का कुल पृष्ठ क्षेत्रफल = <span class="hl-math">3πr²</span></div>
+          <div class="formula-item">गोलीय कोश का आयतन = <span class="hl-math">⁴/₃ π(R³ - r³)</span></div>
+          <div class="formula-item">शंकु छिन्नक का आयतन = <span class="hl-math">⅓ πh(R² + r² + Rr)</span></div>
+          <div class="formula-item">शंकु छिन्नक का वक्र पृष्ठ = <span class="hl-math">π(R + r) × l</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">प्रिज्म एवं पिरामिड</span>
+        <div class="formula-list">
+          <div class="formula-item">प्रिज्म का आयतन = <span class="hl-math">आधार का क्षेत्रफल × ऊँचाई</span></div>
+          <div class="formula-item">प्रिज्म का पार्श्व पृष्ठ क्षेत्रफल = <span class="hl-math">आधार का परिमाप × ऊँचाई</span></div>
+          <div class="formula-item">पिरामिड का आयतन = <span class="hl-math">⅓ × आधार का क्षेत्रफल × ऊँचाई</span></div>
+          <div class="formula-item">पिरामिड का पार्श्व पृष्ठ = <span class="hl-math">½ × आधार का परिमाप × तिरछी ऊँचाई</span></div>
+        </div>
+      </div>
+
     </div>
 
     <!-- Section 4: Arithmetic (अंकगणित) -->
-    <div class="content-box">
+    <div class="content-box" id="arith">
       <div class="category-title">4. अंकगणित (Arithmetic Formulas)</div>
 
       <div class="formula-card">
@@ -240,7 +421,397 @@
           <div class="formula-item">साधारण ब्याज (S.I.) = <span class="hl-math">(मूलधन × दर × समय) / 100</span></div>
         </div>
       </div>
+      <div class="formula-card">
+        <span class="formula-badge">प्रतिशत (Percentage)</span>
+        <div class="formula-list">
+          <div class="formula-item">x का y% = <span class="hl-math">(x × y) / 100</span></div>
+          <div class="formula-item">प्रतिशत वृद्धि / कमी = <span class="hl-math">(परिवर्तन / मूल मान) × 100</span></div>
+          <div class="formula-item">दो क्रमिक परिवर्तन (x% और y%) = <span class="hl-math">x + y + (xy / 100) %</span></div>
+          <div class="formula-item">भिन्न से प्रतिशत = <span class="hl-math">भिन्न × 100</span></div>
+          <div class="formula-item"><span class="hl-math">1/2 = 50%, 1/3 = 33.33%, 1/4 = 25%, 1/5 = 20%, 1/8 = 12.5%</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">लाभ-हानि के विस्तृत सूत्र</span>
+        <div class="formula-list">
+          <div class="formula-item">लाभ % = <span class="hl-math">(लाभ / क्रय मूल्य) × 100</span></div>
+          <div class="formula-item">हानि % = <span class="hl-math">(हानि / क्रय मूल्य) × 100</span></div>
+          <div class="formula-item">विक्रय मूल्य (लाभ पर) = <span class="hl-math">क्रय मूल्य × (100 + लाभ%) / 100</span></div>
+          <div class="formula-item">विक्रय मूल्य (हानि पर) = <span class="hl-math">क्रय मूल्य × (100 - हानि%) / 100</span></div>
+          <div class="formula-item">क्रय मूल्य = <span class="hl-math">विक्रय मूल्य × 100 / (100 ± लाभ/हानि%)</span></div>
+          <div class="formula-item">छूट (Discount) = <span class="hl-math">अंकित मूल्य - विक्रय मूल्य</span></div>
+          <div class="formula-item">छूट % = <span class="hl-math">(छूट / अंकित मूल्य) × 100</span></div>
+          <div class="formula-item">दो क्रमिक छूट (x% और y%) = <span class="hl-math">x + y - (xy / 100) %</span></div>
+          <div class="formula-item">समान विक्रय मूल्य पर x% लाभ और x% हानि में कुल = <span class="hl-math">हानि = x² / 100 %</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">साधारण एवं चक्रवृद्धि ब्याज</span>
+        <div class="formula-list">
+          <div class="formula-item">मिश्रधन (A) = <span class="hl-math">मूलधन + ब्याज</span></div>
+          <div class="formula-item">साधारण ब्याज (S.I.) = <span class="hl-math">(P × R × T) / 100</span></div>
+          <div class="formula-item">चक्रवृद्धि मिश्रधन (वार्षिक) = <span class="hl-math">P × (1 + R/100)ⁿ</span></div>
+          <div class="formula-item">चक्रवृद्धि मिश्रधन (अर्धवार्षिक) = <span class="hl-math">P × (1 + R/200)²ⁿ</span></div>
+          <div class="formula-item">चक्रवृद्धि मिश्रधन (त्रैमासिक) = <span class="hl-math">P × (1 + R/400)⁴ⁿ</span></div>
+          <div class="formula-item">चक्रवृद्धि ब्याज (C.I.) = <span class="hl-math">A - P</span></div>
+          <div class="formula-item">2 वर्ष में C.I. और S.I. का अंतर = <span class="hl-math">P × (R/100)²</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">चाल, समय एवं दूरी (Speed, Time &amp; Distance)</span>
+        <div class="formula-list">
+          <div class="formula-item">चाल = <span class="hl-math">दूरी / समय</span></div>
+          <div class="formula-item">दूरी = <span class="hl-math">चाल × समय</span></div>
+          <div class="formula-item">समय = <span class="hl-math">दूरी / चाल</span></div>
+          <div class="formula-item">km/h से m/s = <span class="hl-math">× 5/18</span></div>
+          <div class="formula-item">m/s से km/h = <span class="hl-math">× 18/5</span></div>
+          <div class="formula-item">समान दूरी पर औसत चाल (x और y) = <span class="hl-math">2xy / (x + y)</span></div>
+          <div class="formula-item">सापेक्ष चाल (विपरीत दिशा) = <span class="hl-math">u + v</span></div>
+          <div class="formula-item">सापेक्ष चाल (समान दिशा) = <span class="hl-math">u - v</span></div>
+          <div class="formula-item">ट्रेन द्वारा खंभा पार करने का समय = <span class="hl-math">ट्रेन की लंबाई / चाल</span></div>
+          <div class="formula-item">ट्रेन द्वारा प्लेटफ़ॉर्म पार करने का समय = <span class="hl-math">(ट्रेन + प्लेटफ़ॉर्म की लंबाई) / चाल</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">नाव एवं धारा (Boat &amp; Stream)</span>
+        <div class="formula-list">
+          <div class="formula-item">धारा के अनुकूल चाल = <span class="hl-math">u + v  (u = नाव की चाल, v = धारा की चाल)</span></div>
+          <div class="formula-item">धारा के प्रतिकूल चाल = <span class="hl-math">u - v</span></div>
+          <div class="formula-item">नाव की चाल (स्थिर जल में) = <span class="hl-math">(अनुकूल + प्रतिकूल) / 2</span></div>
+          <div class="formula-item">धारा की चाल = <span class="hl-math">(अनुकूल - प्रतिकूल) / 2</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">समय और कार्य (Time &amp; Work)</span>
+        <div class="formula-list">
+          <div class="formula-item">कार्य = <span class="hl-math">दर × समय</span></div>
+          <div class="formula-item">A और B मिलकर कार्य करें (समय) = <span class="hl-math">(A × B) / (A + B)</span></div>
+          <div class="formula-item">कुल कार्य = <span class="hl-math">दिनों का LCM लेकर मान लो</span></div>
+          <div class="formula-item">दक्षता (Efficiency) = <span class="hl-math">1 / समय (दिनों में)</span></div>
+          <div class="formula-item">नल और टंकी = <span class="hl-math">भरने वाला नल = +, खाली करने वाला = -</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">अनुपात, औसत एवं मिश्रण</span>
+        <div class="formula-list">
+          <div class="formula-item">अनुपात a : b = <span class="hl-math">a / b</span></div>
+          <div class="formula-item">समानुपात  a : b :: c : d = <span class="hl-math">a × d = b × c</span></div>
+          <div class="formula-item">औसत = <span class="hl-math">वस्तुओं का योग / वस्तुओं की संख्या</span></div>
+          <div class="formula-item">A.P. का औसत = <span class="hl-math">(प्रथम पद + अंतिम पद) / 2</span></div>
+          <div class="formula-item">प्रथम n प्राकृत संख्याओं का औसत = <span class="hl-math">(n + 1) / 2</span></div>
+          <div class="formula-item">साझेदारी में लाभ = <span class="hl-math">निवेश × समय के अनुपात में बँटता है</span></div>
+          <div class="formula-item">मिश्रण (Alligation) = <span class="hl-math">सस्ते की मात्रा : महँगे की मात्रा = (महँगा - औसत) : (औसत - सस्ता)</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">संख्या पद्धति (Number System)</span>
+        <div class="formula-list">
+          <div class="formula-item">दो संख्याओं का HCF × LCM = <span class="hl-math">दोनों संख्याओं का गुणनफल</span></div>
+          <div class="formula-item">2 से विभाज्य = <span class="hl-math">अंतिम अंक सम (0, 2, 4, 6, 8)</span></div>
+          <div class="formula-item">3 या 9 से विभाज्य = <span class="hl-math">अंकों का योग 3 या 9 से विभाज्य</span></div>
+          <div class="formula-item">4 से विभाज्य = <span class="hl-math">अंतिम दो अंकों की संख्या 4 से विभाज्य</span></div>
+          <div class="formula-item">5 से विभाज्य = <span class="hl-math">अंतिम अंक 0 या 5</span></div>
+          <div class="formula-item">6 से विभाज्य = <span class="hl-math">2 और 3 दोनों से विभाज्य</span></div>
+          <div class="formula-item">8 से विभाज्य = <span class="hl-math">अंतिम तीन अंकों की संख्या 8 से विभाज्य</span></div>
+          <div class="formula-item">11 से विभाज्य = <span class="hl-math">विषम और सम स्थानों के अंकों के योग का अंतर 0 या 11 का गुणज</span></div>
+        </div>
+      </div>
+
     </div>
+
+    <!-- Section 5 -->
+    <div class="content-box" id="trig">
+      <div class="category-title">5. त्रिकोणमिति (Trigonometry Formulas)</div>
+
+      <div class="formula-card">
+        <span class="formula-badge">मूल अनुपात (Basic Ratios)</span>
+        <div class="formula-list">
+          <div class="formula-item">sin θ = <span class="hl-math">लंब / कर्ण</span></div>
+          <div class="formula-item">cos θ = <span class="hl-math">आधार / कर्ण</span></div>
+          <div class="formula-item">tan θ = <span class="hl-math">लंब / आधार  =  sin θ / cos θ</span></div>
+          <div class="formula-item">cosec θ = <span class="hl-math">1 / sin θ  =  कर्ण / लंब</span></div>
+          <div class="formula-item">sec θ = <span class="hl-math">1 / cos θ  =  कर्ण / आधार</span></div>
+          <div class="formula-item">cot θ = <span class="hl-math">1 / tan θ  =  cos θ / sin θ</span></div>
+          <div class="formula-item">1 radian = <span class="hl-math">180° / π  ≈  57.3°</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">मूल सर्वसमिकाएँ (Identities)</span>
+        <div class="formula-list">
+          <div class="formula-item">sin²θ + cos²θ = <span class="hl-math">1</span></div>
+          <div class="formula-item">1 + tan²θ = <span class="hl-math">sec²θ</span></div>
+          <div class="formula-item">1 + cot²θ = <span class="hl-math">cosec²θ</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">मानों की तालिका: sin (0°, 30°, 45°, 60°, 90°)</span>
+        <div class="formula-list">
+          <div class="formula-item"><span class="hl-math">sin :  0,  1/2,  1/√2,  √3/2,  1</span></div>
+          <div class="formula-item"><span class="hl-math">cos :  1,  √3/2,  1/√2,  1/2,  0</span></div>
+          <div class="formula-item"><span class="hl-math">tan :  0,  1/√3,  1,  √3,  अपरिभाषित (∞)</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">कोण का योग और अंतर</span>
+        <div class="formula-list">
+          <div class="formula-item">sin (A ± B) = <span class="hl-math">sin A cos B ± cos A sin B</span></div>
+          <div class="formula-item">cos (A ± B) = <span class="hl-math">cos A cos B ∓ sin A sin B</span></div>
+          <div class="formula-item">tan (A ± B) = <span class="hl-math">(tan A ± tan B) / (1 ∓ tan A tan B)</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">द्विगुणित कोण (Double Angle)</span>
+        <div class="formula-list">
+          <div class="formula-item">sin 2A = <span class="hl-math">2 sin A cos A</span></div>
+          <div class="formula-item">cos 2A = <span class="hl-math">cos²A - sin²A  =  2cos²A - 1  =  1 - 2sin²A</span></div>
+          <div class="formula-item">tan 2A = <span class="hl-math">2 tan A / (1 - tan²A)</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">कोटि कोण संबंध (Complementary &amp; Supplementary)</span>
+        <div class="formula-list">
+          <div class="formula-item">sin (90° - θ) = <span class="hl-math">cos θ</span></div>
+          <div class="formula-item">cos (90° - θ) = <span class="hl-math">sin θ</span></div>
+          <div class="formula-item">tan (90° - θ) = <span class="hl-math">cot θ</span></div>
+          <div class="formula-item">sin (180° - θ) = <span class="hl-math">sin θ</span></div>
+          <div class="formula-item">cos (180° - θ) = <span class="hl-math">- cos θ</span></div>
+          <div class="formula-item">tan (180° - θ) = <span class="hl-math">- tan θ</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">त्रिभुज के नियम (Sine &amp; Cosine Rule)</span>
+        <div class="formula-list">
+          <div class="formula-item">ज्या नियम = <span class="hl-math">a / sin A  =  b / sin B  =  c / sin C  =  2R</span></div>
+          <div class="formula-item">कोज्या नियम = <span class="hl-math">a² = b² + c² - 2bc cos A</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Section 6 -->
+    <div class="content-box" id="geometry">
+      <div class="category-title">6. ज्यामिति (Geometry Formulas)</div>
+
+      <div class="formula-card">
+        <span class="formula-badge">त्रिभुज (Triangle)</span>
+        <div class="formula-list">
+          <div class="formula-item">तीनों कोणों का योग = <span class="hl-math">180°</span></div>
+          <div class="formula-item">बाह्य कोण = <span class="hl-math">दो अंतः विपरीत कोणों का योग</span></div>
+          <div class="formula-item">पाइथागोरस प्रमेय = <span class="hl-math">कर्ण² = आधार² + लंब²</span></div>
+          <div class="formula-item"><span class="hl-math">प्रसिद्ध त्रिक: (3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25)</span></div>
+          <div class="formula-item">केंद्रक (माध्यिकाएँ मिलने का बिंदु) = <span class="hl-math">माध्यिका को 2 : 1 में बाँटता है</span></div>
+          <div class="formula-item">अंतःवृत्त की त्रिज्या (r) = <span class="hl-math">क्षेत्रफल / s</span></div>
+          <div class="formula-item">परिवृत्त की त्रिज्या (R) = <span class="hl-math">(a × b × c) / (4 × क्षेत्रफल)</span></div>
+          <div class="formula-item">समकोण त्रिभुज में परिवृत्त त्रिज्या = <span class="hl-math">कर्ण / 2</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">समरूपता एवं समानुपात</span>
+        <div class="formula-list">
+          <div class="formula-item">समरूप त्रिभुजों के क्षेत्रफल का अनुपात = <span class="hl-math">भुजाओं के अनुपात का वर्ग</span></div>
+          <div class="formula-item">आधारभूत समानुपातिकता (BPT) = <span class="hl-math">AD / DB = AE / EC</span></div>
+          <div class="formula-item">मध्य बिंदु प्रमेय = <span class="hl-math">दो मध्य बिंदुओं को मिलाने वाली रेखा तीसरी भुजा की आधी और उसके समांतर</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">बहुभुज (Polygon)</span>
+        <div class="formula-list">
+          <div class="formula-item">n भुजाओं वाले बहुभुज के अंतः कोणों का योग = <span class="hl-math">(n - 2) × 180°</span></div>
+          <div class="formula-item">नियमित बहुभुज का प्रत्येक अंतः कोण = <span class="hl-math">(n - 2) × 180° / n</span></div>
+          <div class="formula-item">नियमित बहुभुज का प्रत्येक बाह्य कोण = <span class="hl-math">360° / n</span></div>
+          <div class="formula-item">सभी बाह्य कोणों का योग = <span class="hl-math">360°</span></div>
+          <div class="formula-item">विकर्णों की संख्या = <span class="hl-math">n(n - 3) / 2</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">वृत्त के गुण (Circle Properties)</span>
+        <div class="formula-list">
+          <div class="formula-item">केंद्र पर बना कोण = <span class="hl-math">परिधि पर बने कोण का दुगुना</span></div>
+          <div class="formula-item">अर्धवृत्त में बना कोण = <span class="hl-math">90°</span></div>
+          <div class="formula-item">चक्रीय चतुर्भुज में सम्मुख कोणों का योग = <span class="hl-math">180°</span></div>
+          <div class="formula-item">बाहरी बिंदु से स्पर्श रेखाओं की लंबाई = <span class="hl-math">आपस में बराबर</span></div>
+          <div class="formula-item">छेदक रेखा और स्पर्श रेखा = <span class="hl-math">PT² = PA × PB</span></div>
+          <div class="formula-item">जीवा की केंद्र से लंबवत रेखा = <span class="hl-math">जीवा को समद्विभाजित करती है</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Section 7 -->
+    <div class="content-box" id="coord">
+      <div class="category-title">7. निर्देशांक ज्यामिति (Coordinate Geometry)</div>
+
+      <div class="formula-card">
+        <span class="formula-badge">दूरी, मध्य बिंदु एवं विभाजन</span>
+        <div class="formula-list">
+          <div class="formula-item">दो बिंदुओं (x₁, y₁) और (x₂, y₂) के बीच दूरी = <span class="hl-math">√[(x₂ - x₁)² + (y₂ - y₁)²]</span></div>
+          <div class="formula-item">मूल बिंदु से (x, y) की दूरी = <span class="hl-math">√(x² + y²)</span></div>
+          <div class="formula-item">मध्य बिंदु = <span class="hl-math">((x₁ + x₂)/2 ,  (y₁ + y₂)/2)</span></div>
+          <div class="formula-item">आंतरिक विभाजन (m : n) = <span class="hl-math">((mx₂ + nx₁)/(m + n) ,  (my₂ + ny₁)/(m + n))</span></div>
+          <div class="formula-item">त्रिभुज का केंद्रक = <span class="hl-math">((x₁ + x₂ + x₃)/3 ,  (y₁ + y₂ + y₃)/3)</span></div>
+          <div class="formula-item">त्रिभुज का क्षेत्रफल = <span class="hl-math">½ |x₁(y₂ - y₃) + x₂(y₃ - y₁) + x₃(y₁ - y₂)|</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">सरल रेखा (Straight Line)</span>
+        <div class="formula-list">
+          <div class="formula-item">ढलान (m) = <span class="hl-math">(y₂ - y₁) / (x₂ - x₁)  =  tan θ</span></div>
+          <div class="formula-item">ढलान-अंतःखंड रूप = <span class="hl-math">y = mx + c</span></div>
+          <div class="formula-item">बिंदु-ढलान रूप = <span class="hl-math">y - y₁ = m(x - x₁)</span></div>
+          <div class="formula-item">दो बिंदु रूप = <span class="hl-math">(y - y₁) = [(y₂ - y₁)/(x₂ - x₁)] × (x - x₁)</span></div>
+          <div class="formula-item">समांतर रेखाएँ = <span class="hl-math">m₁ = m₂</span></div>
+          <div class="formula-item">लंब रेखाएँ = <span class="hl-math">m₁ × m₂ = -1</span></div>
+          <div class="formula-item">बिंदु (x₁, y₁) से रेखा ax + by + c = 0 की दूरी = <span class="hl-math">|ax₁ + by₁ + c| / √(a² + b²)</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">वृत्त का समीकरण</span>
+        <div class="formula-list">
+          <div class="formula-item">केंद्र (h, k) और त्रिज्या r वाला वृत्त = <span class="hl-math">(x - h)² + (y - k)² = r²</span></div>
+          <div class="formula-item">मूल बिंदु केंद्र वाला वृत्त = <span class="hl-math">x² + y² = r²</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Section 8 -->
+    <div class="content-box" id="stats">
+      <div class="category-title">8. सांख्यिकी (Statistics Formulas)</div>
+
+      <div class="formula-card">
+        <span class="formula-badge">केंद्रीय प्रवृत्ति (Mean, Median, Mode)</span>
+        <div class="formula-list">
+          <div class="formula-item">माध्य (Mean) = <span class="hl-math">Σx / n</span></div>
+          <div class="formula-item">भारित माध्य = <span class="hl-math">Σ(w × x) / Σw</span></div>
+          <div class="formula-item">वर्गीकृत आँकड़ों का माध्य = <span class="hl-math">Σ(f × x) / Σf</span></div>
+          <div class="formula-item">माध्यिका (n विषम) = <span class="hl-math">((n + 1) / 2) वाँ पद</span></div>
+          <div class="formula-item">माध्यिका (n सम) = <span class="hl-math">(n/2 वाँ पद + (n/2 + 1) वाँ पद) / 2</span></div>
+          <div class="formula-item">बहुलक (Mode) = <span class="hl-math">सबसे अधिक बार आने वाला मान</span></div>
+          <div class="formula-item">अनुभवजन्य संबंध = <span class="hl-math">बहुलक = 3 × माध्यिका - 2 × माध्य</span></div>
+          <div class="formula-item">वर्गीकृत माध्यिका = <span class="hl-math">l + [(n/2 - cf) / f] × h</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">अपकिरण (Dispersion)</span>
+        <div class="formula-list">
+          <div class="formula-item">परिसर (Range) = <span class="hl-math">अधिकतम मान - न्यूनतम मान</span></div>
+          <div class="formula-item">प्रसरण (Variance, σ²) = <span class="hl-math">Σ(x - x̄)² / n</span></div>
+          <div class="formula-item">मानक विचलन (σ) = <span class="hl-math">√प्रसरण</span></div>
+          <div class="formula-item">माध्य विचलन = <span class="hl-math">Σ|x - x̄| / n</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Section 9 -->
+    <div class="content-box" id="pnc">
+      <div class="category-title">9. क्रमचय, संचय एवं प्रायिकता (P&C and Probability)</div>
+
+      <div class="formula-card">
+        <span class="formula-badge">क्रमचय एवं संचय (Permutation &amp; Combination)</span>
+        <div class="formula-list">
+          <div class="formula-item">n! (n फैक्टोरियल) = <span class="hl-math">n × (n - 1) × (n - 2) × … × 1</span></div>
+          <div class="formula-item">0! = <span class="hl-math">1</span></div>
+          <div class="formula-item">ⁿPᵣ (क्रमचय) = <span class="hl-math">n! / (n - r)!</span></div>
+          <div class="formula-item">ⁿCᵣ (संचय) = <span class="hl-math">n! / [r! × (n - r)!]</span></div>
+          <div class="formula-item">ⁿCᵣ = <span class="hl-math">ⁿCₙ₋ᵣ</span></div>
+          <div class="formula-item">ⁿCᵣ + ⁿCᵣ₋₁ = <span class="hl-math">ⁿ⁺¹Cᵣ</span></div>
+          <div class="formula-item">ⁿPᵣ = <span class="hl-math">ⁿCᵣ × r!</span></div>
+          <div class="formula-item">वृत्ताकार क्रमचय (n वस्तुएँ) = <span class="hl-math">(n - 1)!</span></div>
+          <div class="formula-item">समान वस्तुओं वाले शब्द के क्रमचय = <span class="hl-math">n! / (p! × q! × r!)</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">प्रायिकता (Probability)</span>
+        <div class="formula-list">
+          <div class="formula-item">प्रायिकता P(E) = <span class="hl-math">अनुकूल परिणाम / कुल परिणाम</span></div>
+          <div class="formula-item">P(E) का मान = <span class="hl-math">0 ≤ P(E) ≤ 1</span></div>
+          <div class="formula-item">P(E) + P(E′) = <span class="hl-math">1</span></div>
+          <div class="formula-item">P(A ∪ B) = <span class="hl-math">P(A) + P(B) - P(A ∩ B)</span></div>
+          <div class="formula-item">स्वतंत्र घटनाएँ P(A ∩ B) = <span class="hl-math">P(A) × P(B)</span></div>
+          <div class="formula-item">सिक्के को n बार उछालने पर कुल परिणाम = <span class="hl-math">2ⁿ</span></div>
+          <div class="formula-item">पासे को n बार फेंकने पर कुल परिणाम = <span class="hl-math">6ⁿ</span></div>
+          <div class="formula-item"><span class="hl-math">ताश के पत्ते: कुल 52 (26 लाल, 26 काले; 4 रंग × 13 पत्ते)</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Section 10 -->
+    <div class="content-box" id="sets">
+      <div class="category-title">10. समुच्चय (Set Theory Formulas)</div>
+
+      <div class="formula-card">
+        <span class="formula-badge">समुच्चय के सूत्र</span>
+        <div class="formula-list">
+          <div class="formula-item">n(A ∪ B) = <span class="hl-math">n(A) + n(B) - n(A ∩ B)</span></div>
+          <div class="formula-item">n(A ∪ B ∪ C) = <span class="hl-math">n(A) + n(B) + n(C) - n(A∩B) - n(B∩C) - n(A∩C) + n(A∩B∩C)</span></div>
+          <div class="formula-item">n(A′) = <span class="hl-math">n(U) - n(A)</span></div>
+          <div class="formula-item">n समुच्चय के उपसमुच्चयों की संख्या = <span class="hl-math">2ⁿ</span></div>
+          <div class="formula-item">डी मॉर्गन नियम = <span class="hl-math">(A ∪ B)′ = A′ ∩ B′  और  (A ∩ B)′ = A′ ∪ B′</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Section 11 -->
+    <div class="content-box" id="quick">
+      <div class="category-title">11. वर्ग, घन एवं शॉर्टकट (Squares, Cubes & Quick Values)</div>
+
+      <div class="formula-card">
+        <span class="formula-badge">वर्ग (Squares)</span>
+        <div class="formula-list">
+          <div class="formula-item"><span class="hl-math">11² = 121,  12² = 144,  13² = 169,  14² = 196,  15² = 225</span></div>
+          <div class="formula-item"><span class="hl-math">16² = 256,  17² = 289,  18² = 324,  19² = 361,  20² = 400,  25² = 625</span></div>
+          <div class="formula-item">जिस संख्या के अंत में 5 हो उसका वर्ग = <span class="hl-math">पहले अंक × (पहला अंक + 1) और अंत में 25.  जैसे 35² = 3×4 → 12 और 25 = 1225</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">घन (Cubes)</span>
+        <div class="formula-list">
+          <div class="formula-item"><span class="hl-math">1³ = 1,  2³ = 8,  3³ = 27,  4³ = 64,  5³ = 125</span></div>
+          <div class="formula-item"><span class="hl-math">6³ = 216,  7³ = 343,  8³ = 512,  9³ = 729,  10³ = 1000</span></div>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <span class="formula-badge">महत्वपूर्ण मान (Important Values)</span>
+        <div class="formula-list">
+          <div class="formula-item">√2 = <span class="hl-math">1.414</span></div>
+          <div class="formula-item">√3 = <span class="hl-math">1.732</span></div>
+          <div class="formula-item">√5 = <span class="hl-math">2.236</span></div>
+          <div class="formula-item">π = <span class="hl-math">3.14159… (लगभग 22/7)</span></div>
+          <div class="formula-item">e = <span class="hl-math">2.718 (लगभग)</span></div>
+          <div class="formula-item">1 घंटा = <span class="hl-math">60 मिनट = 3600 सेकंड</span></div>
+          <div class="formula-item">1 किलोमीटर = <span class="hl-math">1000 मीटर</span></div>
+          <div class="formula-item">1 मीटर = <span class="hl-math">100 सेमी = 1000 मिमी</span></div>
+          <div class="formula-item">1 लीटर = <span class="hl-math">1000 मिली = 1000 घन सेमी</span></div>
+        </div>
+      </div>
+
+    </div>
+
 
   </div>
 
