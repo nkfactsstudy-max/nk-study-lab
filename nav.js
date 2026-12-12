@@ -346,8 +346,13 @@
     n.href = 'https://youtube.com/@codeshieldnk?sub_confirmation=1'; n.target = '_blank'; n.rel = 'noopener';
     n.className = 'nk-item nk-i-amber';
     n.innerHTML = '<span class="ic">🔔</span><span class="tx">नए अपडेट पाओ</span>';
+    var lg = document.createElement('a');
+    lg.href = 'login.html'; lg.className = 'nk-item nk-i-indigo';
+    var nm = ''; try { var u = JSON.parse(localStorage.getItem('nkUser') || 'null'); if (u && u.n) nm = String(u.n).slice(0, 30); } catch (x) {}
+    lg.innerHTML = '<span class="ic">👤</span><span class="tx"></span>';
+    lg.lastChild.textContent = nm ? nm + ' (Profile)' : 'Login / Sign up';
     var wrap = document.createElement('div'); wrap.className = 'nk-list';
-    wrap.appendChild(a); wrap.appendChild(n);
+    wrap.appendChild(lg); wrap.appendChild(a); wrap.appendChild(n);
     dark.parentNode.insertBefore(wrap, dark);
   }
   // Floating install pill: stays on screen while scrolling (bottom-left)
